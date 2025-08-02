@@ -1,16 +1,21 @@
 import { Routes, Route } from 'react-router-dom'
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
-import { Button, HStack } from '@chakra-ui/react'
+import { Layout } from './components/layout/Layout'
+import { OrderItemListPage } from './pages/orders'
+import { OrderItemDetailPage } from './pages/order/[id]'
+import { ExamplePage } from './pages/example'
 
 function App() {
   return (
     <Routes>
-      <Route index element={<>注文商品一覧</>} />
-      <Route path="/order/:orderId" element={<>注文商品詳細</>} />
-      <Route path="/example" element={<>お手本</>} />
+      <Route path="/" element={<Layout />}>
+        <Route index element={<OrderItemListPage />} />
+        <Route path="orders">
+          <Route index element={<OrderItemListPage />} />
+          <Route path=":orderId" element={<OrderItemDetailPage />} />
+        </Route>
+        <Route path="example" element={<ExamplePage />} />
+      </Route>
     </Routes>
   )
 }
