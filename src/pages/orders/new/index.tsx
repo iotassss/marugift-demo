@@ -1,11 +1,17 @@
-import { Box, Text } from "@chakra-ui/react";
+import { OrderItemDetail } from "@/components/OrderItemDetail";
+import { SearchBar } from "@/components/SearchBar";
+import type { Item } from "@/types/item";
+import { Box } from "@chakra-ui/react";
+import { useState } from "react";
 
 export function OrderItemNewPage() {
+  const [item, setItem] = useState<Item | null>(null);
   return (
     <Box p={4}>
-      <Text fontSize="xl" mb={4}>
-        新規注文商品作成
-      </Text>
+      <SearchBar setItem={setItem} />
+      <Box pt={6}>
+        {item && <OrderItemDetail item={item} />}
+      </Box>
     </Box>
   )
 }
