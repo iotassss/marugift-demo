@@ -3,7 +3,7 @@ export interface Item {
   sku: string;
   name: string;
   symbol: string;
-  purpose: number[];
+  purposeType: number[];
   deliveryType: number[];
   wrappingType: number[];
   price: number;

@@ -1,4 +1,5 @@
 import { OrderItemDetail } from "@/components/OrderItemDetail";
+import { OrderItemInput } from "@/components/OrderItemInput";
 import { SearchBar } from "@/components/SearchBar";
 import type { Item } from "@/types/item";
 import { Box } from "@chakra-ui/react";
@@ -11,7 +12,15 @@ export function OrderItemNewPage() {
       <SearchBar setItem={setItem} />
       <Box pt={6}>
         {item && <OrderItemDetail item={item} />}
+        {item &&
+          <OrderItemInput
+            availablePurposeTypes={item.purposeType}
+            availableDeliveryTypes={item.deliveryType}
+            availableWrappingTypes={item.wrappingType}
+          />
+        }
       </Box>
+
     </Box>
   )
 }

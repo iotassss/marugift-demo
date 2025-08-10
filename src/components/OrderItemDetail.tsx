@@ -47,7 +47,7 @@ export function OrderItemDetail({ item }: OrderItemDetailProps) {
             <Box>
               <Text fontWeight="semibold" color="gray.600" mb={2}>目的:</Text>
               <HStack wrap="wrap" gap={2}>
-                {item.purpose.map((purpose, index) => (
+                {item.purposeType.map((purpose, index) => (
                   <Badge key={index} colorPalette="green" variant="outline">
                     {purpose}
                   </Badge>
