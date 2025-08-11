@@ -68,6 +68,20 @@ export function OrderItemListPage() {
                 </Table.Cell>
               </Table.Row>
             ))}
+<Table.Row>
+              <Table.Cell colSpan={4} textAlign="center">
+                <Button
+                  bg="teal.500"
+                  color="white"
+                  borderRadius="full"
+                  fontSize="xl"
+                  p="0"
+                  onClick={() => navigate("/orders/new")}
+                >
+                  ＋
+                </Button>
+              </Table.Cell>
+            </Table.Row>
           </Table.Body>
         </Table.Root>
       )}
