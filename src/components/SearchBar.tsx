@@ -1,7 +1,7 @@
 import type { Item } from "@/types/item"
-import { Input, Button, HStack } from "@chakra-ui/react"
+import { Input, Button, HStack, Text } from "@chakra-ui/react"
 import { items as itemData } from "@/data/items"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { toaster } from "@/components/ui/toaster"
 
 interface SearchBarProps {
@@ -12,6 +12,14 @@ export function SearchBar(
   { setItem }: SearchBarProps
 ) {
   const [skuInput, setSkuInput] = useState("")
+
+  // TODO: 削除
+  const [testDataItemSKUList, setTestDataItemSKUList] = useState<string[]>([])
+  useEffect(() => {
+    // テストデータの商品番号を取得
+    const skus = itemData.map(item => item.sku)
+    setTestDataItemSKUList(skus)
+  }, [])
 
   const handleSearch = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -56,6 +64,18 @@ export function SearchBar(
           検索
         </Button>
       </HStack>
+
+      {/* 以下テストデータの表示 */}
+      <Text mt="12" fontSize="sm" color="gray.500">
+        利用可能なテストデータの商品番号:1
+      </Text>
+      {
+        itemData.map(itemdt => (
+          <Text key={itemdt.sku} fontSize="sm" color="blue.500" cursor="pointer" onClick={() => setSkuInput(itemdt.sku)}>
+            {itemdt.sku}&nbsp;&nbsp;&nbsp;{itemdt.name}
+          </Text>
+        ))
+      }
     </form>
   )
 }
