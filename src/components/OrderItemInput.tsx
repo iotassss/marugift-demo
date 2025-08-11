@@ -87,7 +87,11 @@ export function OrderItemInput(props: OrderItemInputProps) {
         <form onSubmit={handleSubmit}>
           <Stack gap="10">
             <Field.Root>
-              <Field.Label>数量</Field.Label>
+              <Field.Label>
+                <Text fontSize="lg" fontWeight="bold">
+                  数量
+                </Text>
+              </Field.Label>
               <Input
                 name="quantity"
                 type="number"
@@ -98,72 +102,24 @@ export function OrderItemInput(props: OrderItemInputProps) {
                 onWheel={e => (e.target as HTMLInputElement).blur()}
               />
             </Field.Root>
-            <RadioGroup.Root
+            <TypeSelector
               name="purposeType"
-              defaultValue={props.input?.purposeType?.[0] ? String(props.input.purposeType[0]) : undefined}
-            >
-              <Stack align="flex-start" gap="4">
-                <RadioGroup.Label>
-                  <Text fontSize="lg" fontWeight="bold">
-                    ご用途
-                  </Text>
-                </RadioGroup.Label>
-                <Stack gap="4">
-                  {purposeTypes.map((purposeType) => (
-                    <RadioItem
-                      key={purposeType.value}
-                      value={String(purposeType.value)}
-                      label={purposeType.label}
-                      disabled={!props.item.purposeType.includes(purposeType.value)}
-                    />
-                  ))}
-                </Stack>
-              </Stack>
-            </RadioGroup.Root>
-            <RadioGroup.Root
+              types={purposeTypes}
+              operatorInput={props.input}
+              item={props.item}
+            />
+            <TypeSelector
               name="deliveryType"
-              defaultValue={props.input?.deliveryType?.[0] ? String(props.input.deliveryType[0]) : undefined}
-            >
-              <Stack align="flex-start" gap="4">
-                <RadioGroup.Label>
-                  <Text fontSize="lg" fontWeight="bold">
-                    配達指定
-                  </Text>
-                </RadioGroup.Label>
-                <Stack gap="4">
-                  {deliveryTypes.map((deliveryType) => (
-                    <RadioItem
-                      key={deliveryType.value}
-                      value={String(deliveryType.value)}
-                      label={deliveryType.label}
-                      disabled={!props.item.deliveryType.includes(deliveryType.value)}
-                    />
-                  ))}
-                </Stack>
-              </Stack>
-            </RadioGroup.Root>
-            <RadioGroup.Root
+              types={deliveryTypes}
+              operatorInput={props.input}
+              item={props.item}
+            />
+            <TypeSelector
               name="wrappingType"
-              defaultValue={props.input?.wrappingType?.[0] ? String(props.input.wrappingType[0]) : undefined}
-            >
-              <Stack align="flex-start" gap="4">
-                <RadioGroup.Label>
-                  <Text fontSize="lg" fontWeight="bold">
-                    包装区分
-                  </Text>
-                </RadioGroup.Label>
-                <Stack gap="4">
-                  {wrappingTypes.map((wrappingType) => (
-                    <RadioItem
-                      key={wrappingType.value}
-                      value={String(wrappingType.value)}
-                      label={wrappingType.label}
-                      disabled={!props.item.wrappingType.includes(wrappingType.value)}
-                    />
-                  ))}
-                </Stack>
-              </Stack>
-            </RadioGroup.Root>
+              types={wrappingTypes}
+              operatorInput={props.input}
+              item={props.item}
+            />
           </Stack>
           <input type="hidden" name="itemInfo" value={JSON.stringify(props.item)} />
           <Button type="submit" mt="12" width="100%">
@@ -175,7 +131,39 @@ export function OrderItemInput(props: OrderItemInputProps) {
   )
 }
 
-export function RadioItem(props: {
+function TypeSelector(props: {
+  name: "purposeType" | "deliveryType" | "wrappingType"
+  types: { label: string; value: number }[]
+  operatorInput: OperatorInput | undefined
+  item: Item
+}) {
+  return (
+    <RadioGroup.Root
+      name={props.name}
+      defaultValue={props.operatorInput?.[props.name]?.[0] ? String(props.operatorInput[props.name][0]) : undefined}
+    >
+      <Stack align="flex-start" gap="4">
+        <RadioGroup.Label>
+          <Text fontSize="lg" fontWeight="bold">
+            包装区分
+          </Text>
+        </RadioGroup.Label>
+        <Stack gap="4">
+          {props.types.map((type) => (
+            <RadioItem
+              key={type.value}
+              value={String(type.value)}
+              label={type.label}
+              disabled={!props.item[props.name].includes(type.value)}
+            />
+          ))}
+        </Stack>
+      </Stack>
+    </RadioGroup.Root>
+  )
+}
+
+function RadioItem(props: {
   label: string
   value: string
   disabled: boolean
