@@ -2,9 +2,9 @@ import { OrderItemDetail } from "@/components/OrderItemDetail";
 import { OrderItemInput } from "@/components/OrderItemInput";
 import { OrderItemListRepository, type OperatorInput } from "@/repository/order-item-repository";
 import type { Item } from "@/types/item";
-import { Box } from "@chakra-ui/react";
+import { Box, Heading, Text } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 export function OrderItemDetailPage() {
   const [item, setItem] = useState<Item | null>(null);
@@ -35,7 +35,19 @@ export function OrderItemDetailPage() {
   }, []);
 
   return (
-    <Box p={4}>
+    <Box p={6}>
+      <Box>
+        <Heading as="h1" size="lg" mb={4}>
+          注文商品編集
+        </Heading>
+        <Box mb={6}>
+          <Link to="/orders" style={{ color: '#319795' }}>
+            <Text as="span" textDecoration="underline" fontSize="sm">
+              {'< 戻る'}
+            </Text>
+          </Link>
+        </Box>
+      </Box>
       <Box pt={6}>
         {item && <OrderItemDetail item={item} />}
         {item && <OrderItemInput orderItemId={existingOrderItemId} item={item} input={input}/>}
