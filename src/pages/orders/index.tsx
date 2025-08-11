@@ -26,6 +26,10 @@ export function OrderItemListPage() {
 
   return (
     <Box>
+      <Box display="flex" justifyContent="flex-end" mb={4} gap="2">
+        <Button bg="red.500" color="white" onClick={() => navigate("/example")}>
+          お手本出力
+        </Button>
         <Button bg="teal.500" color="white" onClick={() => navigate("/orders/new")}>
           新規注文商品追加
         </Button>
@@ -67,7 +71,7 @@ export function OrderItemListPage() {
                 </Table.Cell>
               </Table.Row>
             ))}
-<Table.Row>
+            <Table.Row>
               <Table.Cell colSpan={4} textAlign="center">
                 <Button
                   bg="teal.500"
