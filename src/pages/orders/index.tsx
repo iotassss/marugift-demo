@@ -26,8 +26,7 @@ export function OrderItemListPage() {
 
   return (
     <Box>
-      <Box display="flex" justifyContent="flex-end" mb={4}>
-        <Button colorScheme="teal" onClick={() => navigate("/orders/new")}>
+        <Button bg="teal.500" color="white" onClick={() => navigate("/orders/new")}>
           新規注文商品追加
         </Button>
       </Box>
@@ -54,7 +53,7 @@ export function OrderItemListPage() {
                 <Table.Cell>{order.input.quantity}</Table.Cell>
                 <Table.Cell>{order.item.price.toLocaleString()}円</Table.Cell>
                 <Table.Cell textAlign="right">
-                  <Button size="sm" colorScheme="blue" onClick={() => navigate(`/orders/${order.id}`)}>
+                  <Button size="sm" onClick={() => navigate(`/orders/${order.id}`)} bg="teal.500" color="white">
                     編集
                   </Button>
                   <Button
