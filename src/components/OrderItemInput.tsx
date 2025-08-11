@@ -1,6 +1,6 @@
 import { OrderItemListRepository, type OperatorInput, type OrderItem } from "@/repository/order-item-repository"
 import type { Item } from "@/types/item"
-import { Button, Card, Field, Input, RadioGroup, Stack, Text } from "@chakra-ui/react"
+import { Button, Card, Field, Input, RadioGroup, Stack, Text, Flex, Box } from "@chakra-ui/react"
 import { toaster } from "@/components/ui/toaster"
 
 
@@ -102,24 +102,32 @@ export function OrderItemInput(props: OrderItemInputProps) {
                 onWheel={e => (e.target as HTMLInputElement).blur()}
               />
             </Field.Root>
-            <TypeSelector
-              name="purposeType"
-              types={purposeTypes}
-              operatorInput={props.input}
-              item={props.item}
-            />
-            <TypeSelector
-              name="deliveryType"
-              types={deliveryTypes}
-              operatorInput={props.input}
-              item={props.item}
-            />
-            <TypeSelector
-              name="wrappingType"
-              types={wrappingTypes}
-              operatorInput={props.input}
-              item={props.item}
-            />
+            <Flex direction={["column", "row"]} gap="6">
+              <Box flex={1}>
+                <TypeSelector
+                  name="purposeType"
+                  types={purposeTypes}
+                  operatorInput={props.input}
+                  item={props.item}
+                />
+              </Box>
+              <Box flex={1}>
+                <TypeSelector
+                  name="deliveryType"
+                  types={deliveryTypes}
+                  operatorInput={props.input}
+                  item={props.item}
+                />
+              </Box>
+              <Box flex={1}>
+                <TypeSelector
+                  name="wrappingType"
+                  types={wrappingTypes}
+                  operatorInput={props.input}
+                  item={props.item}
+                />
+              </Box>
+            </Flex>
           </Stack>
           <input type="hidden" name="itemInfo" value={JSON.stringify(props.item)} />
           <Button type="submit" mt="12" width="100%">
