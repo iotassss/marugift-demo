@@ -1,5 +1,4 @@
 import { Routes, Route } from 'react-router-dom'
-import './App.css'
 import { Layout } from './components/layout/Layout'
 import { OrderItemListPage } from './pages/orders'
 import { OrderItemDetailPage } from './pages/orders/[orderItemId]'
