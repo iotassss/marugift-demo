@@ -1,13 +1,15 @@
 import type { Item } from "@/types/item"
 
+export interface OperatorInput {
+  quantity: number
+  purposeType: number[]
+  deliveryType: number[]
+  wrappingType: number[]
+}
+
 export interface OrderItem {
   id: string
-  input: {
-    quantity: number
-    purposeType: number[]
-    deliveryType: number[]
-    wrappingType: number[]
-  }
+  input: OperatorInput
   item: Item
 }
 
@@ -17,6 +19,11 @@ export class OrderItemListRepository {
   getList(): OrderItem[] {
     const orderItemList = localStorage.getItem(this.LOCAL_STORAGE_KEY)
     return orderItemList ? JSON.parse(orderItemList) : []
+  }
+
+  get(id: string): OrderItem | null {
+    const orderItemList = this.getList()
+    return orderItemList.find(item => item.id === id) || null
   }
 
   save(orderItem: OrderItem): boolean {
