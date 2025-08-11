@@ -30,7 +30,7 @@ export class OrderItemListRepository {
 
     try {
       localStorage.setItem(this.LOCAL_STORAGE_KEY, JSON.stringify(orderItemList))
-      return false
+      return true
     } catch (error) {
       console.error("Failed to save order item:", error)
       return false
