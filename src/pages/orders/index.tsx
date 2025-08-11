@@ -30,7 +30,9 @@ export function OrderItemListPage() {
             <Table.ColumnHeader>商品名</Table.ColumnHeader>
             <Table.ColumnHeader>数量</Table.ColumnHeader>
             <Table.ColumnHeader>価格</Table.ColumnHeader>
-            <Table.ColumnHeader>操作</Table.ColumnHeader>
+            <Table.ColumnHeader textAlign="right" pr={7}>
+              操作
+            </Table.ColumnHeader>
           </Table.Row>
         </Table.Header>
         <Table.Body>
@@ -39,7 +41,7 @@ export function OrderItemListPage() {
               <Table.Cell>{order.item.name}</Table.Cell>
               <Table.Cell>{order.input.quantity}</Table.Cell>
               <Table.Cell>{order.item.price.toLocaleString()}円</Table.Cell>
-              <Table.Cell>
+              <Table.Cell textAlign="right">
                 <Button size="sm" colorScheme="blue" onClick={() => navigate(`/orders/${order.id}`)}>
                   編集
                 </Button>
