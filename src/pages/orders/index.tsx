@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Box, Heading, Button, Spinner } from "@chakra-ui/react";
+import { Box, Button, Spinner } from "@chakra-ui/react";
 import { Table } from "@chakra-ui/react";
 import { useNavigate } from "react-router-dom";
 import { OrderItemListRepository } from "@/repository/order-item-repository";
@@ -25,10 +25,7 @@ export function OrderItemListPage() {
   };
 
   return (
-    <Box p={6}>
-      <Heading as="h1" size="lg" mb={6}>
-        注文商品一覧
-      </Heading>
+    <Box>
       <Box display="flex" justifyContent="flex-end" mb={4}>
         <Button colorScheme="teal" onClick={() => navigate("/orders/new")}>
           新規注文商品追加

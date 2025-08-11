@@ -2,7 +2,7 @@ import { OrderItemDetail } from "@/components/OrderItemDetail";
 import { OrderItemInput } from "@/components/OrderItemInput";
 import { OrderItemListRepository, type OperatorInput } from "@/repository/order-item-repository";
 import type { Item } from "@/types/item";
-import { Box, Heading, Text } from "@chakra-ui/react";
+import { Box, Text } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
@@ -35,11 +35,8 @@ export function OrderItemDetailPage() {
   }, []);
 
   return (
-    <Box p={6}>
+    <Box>
       <Box>
-        <Heading as="h1" size="lg" mb={4}>
-          注文商品編集
-        </Heading>
         <Box mb={6}>
           <Link to="/orders" style={{ color: '#319795' }}>
             <Text as="span" textDecoration="underline" fontSize="sm">
