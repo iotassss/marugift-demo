@@ -186,7 +186,7 @@ function RadioItem(props: {
     >
       <RadioGroup.ItemHiddenInput required/>
       <RadioGroup.ItemIndicator cursor={props.disabled ? "not-allowed" : "pointer"} />
-      <RadioGroup.ItemText color={props.disabled ? "gray.400" : "black"}>
+      <RadioGroup.ItemText color={props.disabled ? "gray.400" : "black"} fontWeight={props.disabled ? "normal" : "bold"}>
         {props.label}
       </RadioGroup.ItemText>
     </RadioGroup.Item>
