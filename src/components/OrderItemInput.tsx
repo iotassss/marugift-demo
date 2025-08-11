@@ -96,7 +96,10 @@ export function OrderItemInput(props: OrderItemInputProps) {
             onWheel={e => (e.target as HTMLInputElement).blur()}
            />
         </Field.Root>
-        <RadioGroup.Root name="purposeType">
+        <RadioGroup.Root
+          name="purposeType"
+          defaultValue={props.input?.purposeType?.[0] ? String(props.input.purposeType[0]) : undefined}
+        >
           <Stack align="flex-start">
             <RadioGroup.Label>
               ご用途
@@ -113,7 +116,10 @@ export function OrderItemInput(props: OrderItemInputProps) {
             </Stack>
           </Stack>
         </RadioGroup.Root>
-        <RadioGroup.Root name="deliveryType">
+        <RadioGroup.Root
+          name="deliveryType"
+          defaultValue={props.input?.deliveryType?.[0] ? String(props.input.deliveryType[0]) : undefined}
+        >
           <Stack align="flex-start">
             <RadioGroup.Label>
               配達指定
@@ -130,7 +136,10 @@ export function OrderItemInput(props: OrderItemInputProps) {
             </Stack>
           </Stack>
         </RadioGroup.Root>
-        <RadioGroup.Root name="wrappingType">
+        <RadioGroup.Root
+          name="wrappingType"
+          defaultValue={props.input?.wrappingType?.[0] ? String(props.input.wrappingType[0]) : undefined}
+        >
           <Stack align="flex-start">
             <RadioGroup.Label>
               包装区分
