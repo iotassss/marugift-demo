@@ -1,4 +1,7 @@
-import { RadioGroup, Stack } from "@chakra-ui/react";
+import { OrderItemListRepository, type OrderItem } from "@/repository/order-item-repository"
+import type { Item } from "@/types/item"
+import { Button, Field, Input, RadioGroup, Stack } from "@chakra-ui/react"
+import { toaster } from "@/components/ui/toaster"
 
 
 const purposeTypes = [
@@ -34,23 +37,64 @@ const wrappingTypes = [
 ]
 
 export interface OrderItemInputProps {
-  availablePurposeTypes: number[];
-  availableDeliveryTypes: number[];
-  availableWrappingTypes: number[];
+  orderItemId: string
+  item: Item
 }
 
 export function OrderItemInput(props: OrderItemInputProps) {
-
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    // TODO: フォーム送信処理を実装
-    console.log('Form submitted')
+    event.preventDefault()
+
+    const formData = new FormData(event.currentTarget)
+    const orderItemId = props.orderItemId
+    const quantity = formData.get("quantity")
+    const purposeType = formData.get("purposeType")
+    const deliveryType = formData.get("deliveryType")
+    const wrappingType = formData.get("wrappingType")
+    const itemInfo = JSON.parse(formData.get("itemInfo") as string) as Item
+
+    const orderItemListRepo = new OrderItemListRepository()
+    const orderItem: OrderItem = {
+      id: orderItemId,
+      input: {
+        quantity: Number(quantity),
+        purposeType: purposeType ? [Number(purposeType)] : [],
+        deliveryType: deliveryType ? [Number(deliveryType)] : [],
+        wrappingType: wrappingType ? [Number(wrappingType)] : [],
+      },
+      item: itemInfo,
+    }
+
+    const isSuccess = orderItemListRepo.save(orderItem)
+    if (!isSuccess) {
+      toaster.dismiss()
+      toaster.create({
+        title: "保存に失敗しました",
+        description: "注文情報の保存中にエラーが発生しました。もう一度お試しください。",
+        type: "error",
+        duration: 3000,
+      })
+      return
+    }
+
+    window.location.href = "/orders"
   }
 
   return (
     <form onSubmit={handleSubmit}>
-      <Stack gap="12">
-        <RadioGroup.Root>
+      <Stack gap="10" p="48px">
+        <Field.Root>
+          <Field.Label>数量</Field.Label>
+          <Input
+            name="quantity"
+            type="number"
+            placeholder="数量を入力"
+            min={1}
+            defaultValue={1}
+            required
+           />
+        </Field.Root>
+        <RadioGroup.Root name="purposeType">
           <Stack align="flex-start">
             <RadioGroup.Label>
               ご用途
@@ -61,13 +105,13 @@ export function OrderItemInput(props: OrderItemInputProps) {
                   key={purposeType.value}
                   value={String(purposeType.value)}
                   label={purposeType.label}
-                  disabled={!props.availablePurposeTypes.includes(purposeType.value)}
+                  disabled={!props.item.purposeType.includes(purposeType.value)}
                 />
               ))}
             </Stack>
           </Stack>
         </RadioGroup.Root>
-        <RadioGroup.Root>
+        <RadioGroup.Root name="deliveryType">
           <Stack align="flex-start">
             <RadioGroup.Label>
               配達指定
@@ -78,13 +122,13 @@ export function OrderItemInput(props: OrderItemInputProps) {
                   key={deliveryType.value}
                   value={String(deliveryType.value)}
                   label={deliveryType.label}
-                  disabled={!props.availableDeliveryTypes.includes(deliveryType.value)}
+                  disabled={!props.item.deliveryType.includes(deliveryType.value)}
                 />
               ))}
             </Stack>
           </Stack>
         </RadioGroup.Root>
-        <RadioGroup.Root>
+        <RadioGroup.Root name="wrappingType">
           <Stack align="flex-start">
             <RadioGroup.Label>
               包装区分
@@ -95,21 +139,25 @@ export function OrderItemInput(props: OrderItemInputProps) {
                   key={wrappingType.value}
                   value={String(wrappingType.value)}
                   label={wrappingType.label}
-                  disabled={!props.availableWrappingTypes.includes(wrappingType.value)}
+                  disabled={!props.item.wrappingType.includes(wrappingType.value)}
                 />
               ))}
             </Stack>
           </Stack>
         </RadioGroup.Root>
       </Stack>
+      <input type="hidden" name="itemInfo" value={JSON.stringify(props.item)} />
+      <Button type="submit">
+        Submit
+      </Button>
     </form>
   )
 }
 
 export function RadioItem(props: {
-  label: string;
-  value: string;
-  disabled: boolean;
+  label: string
+  value: string
+  disabled: boolean
 }) {
   return (
     <RadioGroup.Item
