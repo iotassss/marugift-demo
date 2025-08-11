@@ -3,7 +3,6 @@ import type { Item } from "@/types/item"
 import { Button, Card, Field, Input, RadioGroup, Stack, Text, Flex, Box } from "@chakra-ui/react"
 import { toaster } from "@/components/ui/toaster"
 
-
 const purposeTypes = [
   { label: "１:お中元", value: 1 },
   { label: "２:暑中見舞い", value: 2 },
@@ -86,7 +85,7 @@ export function OrderItemInput(props: OrderItemInputProps) {
       <Card.Body>
         <form onSubmit={handleSubmit}>
           <Stack gap="10">
-            <Field.Root>
+            <Field.Root required>
               <Field.Label>
                 <Text fontSize="lg" fontWeight="bold">
                   数量
@@ -153,7 +152,9 @@ function TypeSelector(props: {
       <Stack align="flex-start" gap="4">
         <RadioGroup.Label>
           <Text fontSize="lg" fontWeight="bold">
-            包装区分
+            {props.name === "purposeType" && "ご用途"}
+            {props.name === "deliveryType" && "配達指定"}
+            {props.name === "wrappingType" && "包装区分"}
           </Text>
         </RadioGroup.Label>
         <Stack gap="4">
@@ -183,7 +184,7 @@ function RadioItem(props: {
       disabled={props.disabled}
       cursor={props.disabled ? "not-allowed" : "pointer"}
     >
-      <RadioGroup.ItemHiddenInput />
+      <RadioGroup.ItemHiddenInput required/>
       <RadioGroup.ItemIndicator cursor={props.disabled ? "not-allowed" : "pointer"} />
       <RadioGroup.ItemText color={props.disabled ? "gray.400" : "black"}>
         {props.label}
