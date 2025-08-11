@@ -1,4 +1,4 @@
-import { OrderItemListRepository, type OrderItem } from "@/repository/order-item-repository"
+import { OrderItemListRepository, type OperatorInput, type OrderItem } from "@/repository/order-item-repository"
 import type { Item } from "@/types/item"
 import { Button, Field, Input, RadioGroup, Stack } from "@chakra-ui/react"
 import { toaster } from "@/components/ui/toaster"
@@ -39,6 +39,7 @@ const wrappingTypes = [
 export interface OrderItemInputProps {
   orderItemId: string
   item: Item
+  input?: OperatorInput
 }
 
 export function OrderItemInput(props: OrderItemInputProps) {
@@ -90,8 +91,9 @@ export function OrderItemInput(props: OrderItemInputProps) {
             type="number"
             placeholder="数量を入力"
             min={1}
-            defaultValue={1}
+            defaultValue={props.input?.quantity || 1}
             required
+            onWheel={e => (e.target as HTMLInputElement).blur()}
            />
         </Field.Root>
         <RadioGroup.Root name="purposeType">
