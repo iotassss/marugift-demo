@@ -39,7 +39,7 @@ export class OrderItemListRepository {
 
   getNewId(): string {
     const orderItemList = this.getList()
-    const ids = Object.keys(orderItemList).map(Number)
+    const ids = orderItemList.map(item => Number(item.id)).filter(id => !isNaN(id))
     const newId = ids.length > 0 ? Math.max(...ids) + 1 : 1
     return String(newId)
   }
