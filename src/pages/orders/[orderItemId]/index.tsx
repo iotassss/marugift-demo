@@ -1,13 +1,45 @@
-import { useParams } from 'react-router-dom'
+import { OrderItemDetail } from "@/components/OrderItemDetail";
+import { OrderItemInput } from "@/components/OrderItemInput";
+import { OrderItemListRepository, type OperatorInput } from "@/repository/order-item-repository";
+import type { Item } from "@/types/item";
+import { Box } from "@chakra-ui/react";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 
 export function OrderItemDetailPage() {
+  const [item, setItem] = useState<Item | null>(null);
+  const [existingOrderItemId, setExistingOrderItemId] = useState<string>("");
+  const [input, setInput] = useState<OperatorInput>({
+    quantity: 1,
+    purposeType: [],
+    deliveryType: [],
+    wrappingType: [],
+  });
   const { orderItemId } = useParams<{ orderItemId: string }>()
 
+  useEffect(() => {
+    const orderItemListRepo = new OrderItemListRepository();
+    if (!orderItemId) {
+      console.error("No order item ID provided.");
+      return;
+    }
+    const inProcessItem = orderItemListRepo.get(orderItemId);
+    if (!inProcessItem) {
+      window.location.href = "/orders";
+      console.error(`Item with id ${orderItemId} not found.`);
+    } else {
+      setItem(inProcessItem.item);
+      setInput(inProcessItem.input);
+      setExistingOrderItemId(inProcessItem.id);
+    }
+  }, []);
+
   return (
-    <div>
-      <h1>注文商品詳細</h1>
-      <p>注文ID: {orderItemId}</p>
-      {/* 注文商品詳細の内容をここに追加 */}
-    </div>
-  );
+    <Box p={4}>
+      <Box pt={6}>
+        {item && <OrderItemDetail item={item} />}
+        {item && <OrderItemInput orderItemId={existingOrderItemId} item={item} input={input}/>}
+      </Box>
+    </Box>
+  )
 }
