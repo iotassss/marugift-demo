@@ -1,6 +1,6 @@
 import { OrderItemListRepository, type OperatorInput, type OrderItem } from "@/repository/order-item-repository"
 import type { Item } from "@/types/item"
-import { Button, Field, Input, RadioGroup, Stack } from "@chakra-ui/react"
+import { Button, Card, Field, Input, RadioGroup, Stack, Text } from "@chakra-ui/react"
 import { toaster } from "@/components/ui/toaster"
 
 
@@ -82,86 +82,96 @@ export function OrderItemInput(props: OrderItemInputProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <Stack gap="10" p="48px">
-        <Field.Root>
-          <Field.Label>数量</Field.Label>
-          <Input
-            name="quantity"
-            type="number"
-            placeholder="数量を入力"
-            min={1}
-            defaultValue={props.input?.quantity || 1}
-            required
-            onWheel={e => (e.target as HTMLInputElement).blur()}
-           />
-        </Field.Root>
-        <RadioGroup.Root
-          name="purposeType"
-          defaultValue={props.input?.purposeType?.[0] ? String(props.input.purposeType[0]) : undefined}
-        >
-          <Stack align="flex-start">
-            <RadioGroup.Label>
-              ご用途
-            </RadioGroup.Label>
-            <Stack gap="4">
-              {purposeTypes.map((purposeType) => (
-                <RadioItem
-                  key={purposeType.value}
-                  value={String(purposeType.value)}
-                  label={purposeType.label}
-                  disabled={!props.item.purposeType.includes(purposeType.value)}
-                />
-              ))}
-            </Stack>
+    <Card.Root p={4} borderRadius="lg" mt="6">
+      <Card.Body>
+        <form onSubmit={handleSubmit}>
+          <Stack gap="10">
+            <Field.Root>
+              <Field.Label>数量</Field.Label>
+              <Input
+                name="quantity"
+                type="number"
+                placeholder="数量を入力"
+                min={1}
+                defaultValue={props.input?.quantity || 1}
+                required
+                onWheel={e => (e.target as HTMLInputElement).blur()}
+              />
+            </Field.Root>
+            <RadioGroup.Root
+              name="purposeType"
+              defaultValue={props.input?.purposeType?.[0] ? String(props.input.purposeType[0]) : undefined}
+            >
+              <Stack align="flex-start" gap="4">
+                <RadioGroup.Label>
+                  <Text fontSize="lg" fontWeight="bold">
+                    ご用途
+                  </Text>
+                </RadioGroup.Label>
+                <Stack gap="4">
+                  {purposeTypes.map((purposeType) => (
+                    <RadioItem
+                      key={purposeType.value}
+                      value={String(purposeType.value)}
+                      label={purposeType.label}
+                      disabled={!props.item.purposeType.includes(purposeType.value)}
+                    />
+                  ))}
+                </Stack>
+              </Stack>
+            </RadioGroup.Root>
+            <RadioGroup.Root
+              name="deliveryType"
+              defaultValue={props.input?.deliveryType?.[0] ? String(props.input.deliveryType[0]) : undefined}
+            >
+              <Stack align="flex-start" gap="4">
+                <RadioGroup.Label>
+                  <Text fontSize="lg" fontWeight="bold">
+                    配達指定
+                  </Text>
+                </RadioGroup.Label>
+                <Stack gap="4">
+                  {deliveryTypes.map((deliveryType) => (
+                    <RadioItem
+                      key={deliveryType.value}
+                      value={String(deliveryType.value)}
+                      label={deliveryType.label}
+                      disabled={!props.item.deliveryType.includes(deliveryType.value)}
+                    />
+                  ))}
+                </Stack>
+              </Stack>
+            </RadioGroup.Root>
+            <RadioGroup.Root
+              name="wrappingType"
+              defaultValue={props.input?.wrappingType?.[0] ? String(props.input.wrappingType[0]) : undefined}
+            >
+              <Stack align="flex-start" gap="4">
+                <RadioGroup.Label>
+                  <Text fontSize="lg" fontWeight="bold">
+                    包装区分
+                  </Text>
+                </RadioGroup.Label>
+                <Stack gap="4">
+                  {wrappingTypes.map((wrappingType) => (
+                    <RadioItem
+                      key={wrappingType.value}
+                      value={String(wrappingType.value)}
+                      label={wrappingType.label}
+                      disabled={!props.item.wrappingType.includes(wrappingType.value)}
+                    />
+                  ))}
+                </Stack>
+              </Stack>
+            </RadioGroup.Root>
           </Stack>
-        </RadioGroup.Root>
-        <RadioGroup.Root
-          name="deliveryType"
-          defaultValue={props.input?.deliveryType?.[0] ? String(props.input.deliveryType[0]) : undefined}
-        >
-          <Stack align="flex-start">
-            <RadioGroup.Label>
-              配達指定
-            </RadioGroup.Label>
-            <Stack gap="4">
-              {deliveryTypes.map((deliveryType) => (
-                <RadioItem
-                  key={deliveryType.value}
-                  value={String(deliveryType.value)}
-                  label={deliveryType.label}
-                  disabled={!props.item.deliveryType.includes(deliveryType.value)}
-                />
-              ))}
-            </Stack>
-          </Stack>
-        </RadioGroup.Root>
-        <RadioGroup.Root
-          name="wrappingType"
-          defaultValue={props.input?.wrappingType?.[0] ? String(props.input.wrappingType[0]) : undefined}
-        >
-          <Stack align="flex-start">
-            <RadioGroup.Label>
-              包装区分
-            </RadioGroup.Label>
-            <Stack gap="4">
-              {wrappingTypes.map((wrappingType) => (
-                <RadioItem
-                  key={wrappingType.value}
-                  value={String(wrappingType.value)}
-                  label={wrappingType.label}
-                  disabled={!props.item.wrappingType.includes(wrappingType.value)}
-                />
-              ))}
-            </Stack>
-          </Stack>
-        </RadioGroup.Root>
-      </Stack>
-      <input type="hidden" name="itemInfo" value={JSON.stringify(props.item)} />
-      <Button type="submit">
-        Submit
-      </Button>
-    </form>
+          <input type="hidden" name="itemInfo" value={JSON.stringify(props.item)} />
+          <Button type="submit" mt="12" width="100%">
+            入力完了
+          </Button>
+        </form>
+      </Card.Body>
+    </Card.Root>
   )
 }
 

@@ -15,7 +15,7 @@ interface OrderItemDetailProps {
 
 export function OrderItemDetail({ item }: OrderItemDetailProps) {
   return (
-    <Card.Root p={6} shadow="md" borderRadius="lg">
+    <Card.Root p={4} shadow="" borderRadius="lg">
       <Card.Body>
         <VStack align="stretch" gap={4}>
           <Stack gap={3}>
@@ -23,24 +23,24 @@ export function OrderItemDetail({ item }: OrderItemDetailProps) {
               <Text fontSize="2xl" fontWeight="bold" color="gray.800">
                 {item.name}
               </Text>
-              <Text fontWeight="medium">{item.symbol}</Text>
+              {/* <Text fontWeight="medium">{item.symbol}</Text> */}
             </Box>
-            <Grid templateColumns="repeat(5, 1fr)" gap="6">
+            <Grid templateColumns="repeat(6, 1fr)" gap="6">
+              <GridItem colSpan={1}>
+                <Text fontWeight="semibold" color="gray.600">記号</Text>
+                <Text fontSize="lg" fontWeight="bold" color="blue.600">
+                  {item.symbol}
+                </Text>
+              </GridItem>
               <GridItem colSpan={1}>
                 <Text fontWeight="semibold" color="gray.600">商品番号</Text>
-              </GridItem>
-              <GridItem colSpan={2}>
-                <Text fontSize="lg" fontWeight="medium" color="blue.600">
+                <Text fontSize="lg" fontWeight="bold" color="blue.600">
                   {item.sku}
                 </Text>
               </GridItem>
-              {/* <GridItem colSpan={1} /> */}
-
               <GridItem colSpan={1}>
                 <Text fontWeight="semibold" color="gray.600">本体価格単価</Text>
-              </GridItem>
-              <GridItem colSpan={1}>
-                <Text fontSize="xl" fontWeight="bold" color="green.600">
+                <Text fontSize="lg" fontWeight="bold" color="green.600">
                   ¥{item.price.toLocaleString()}
                 </Text>
               </GridItem>
