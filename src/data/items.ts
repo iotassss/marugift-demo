@@ -48,7 +48,7 @@ export const items = [
     sku: '6234567',
     name: '商品6',
     symbol: 'C5IYNT82',
-    purpose: [7, 8, 9],
+    purposeType: [7, 8, 9],
     deliveryType: [2, 4, 5],
     wrappingType: [1, 3],
     price: 6000,
