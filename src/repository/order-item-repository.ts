@@ -44,6 +44,22 @@ export class OrderItemListRepository {
     }
   }
 
+  delete(id: string): boolean {
+    const orderItemList = this.getList();
+    const newList = orderItemList.filter(item => item.id !== id);
+    if (newList.length === orderItemList.length) {
+      // No item was deleted
+      return false;
+    }
+    try {
+      localStorage.setItem(this.LOCAL_STORAGE_KEY, JSON.stringify(newList));
+      return true;
+    } catch (error) {
+      console.error("Failed to delete order item:", error);
+      return false;
+    }
+  }
+
   getNewId(): string {
     const orderItemList = this.getList()
     const ids = orderItemList.map(item => Number(item.id)).filter(id => !isNaN(id))
