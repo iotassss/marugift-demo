@@ -10,6 +10,8 @@ export function PageHeading() {
     title = "注文商品追加";
   } else if (/^\/orders\/[^/]+$/.test(location.pathname)) {
     title = "注文商品編集";
+  } else if (location.pathname === "/example") {
+    title = "申込票お手本";
   } else {
     title = "注文商品";
   }
