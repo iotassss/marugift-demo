@@ -36,7 +36,7 @@ export const items = [
     price: 3080,
   },
   {
-    sku: '3007032',
+    sku: '3007023',
     name: '海津屋 氷見うどんセット',
     symbol: 'C5IYNT83',
     purposeType: [1, 2, 3, 4, 5, 6, 7, 8, 9],

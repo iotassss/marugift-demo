@@ -226,8 +226,8 @@ function Sheet({ orderItemList, pageIndex, isFinalSheet, total }: SheetProps) {
           </Box>
         </Box>
       ))}
-      <Box display="flex" justifyContent="center" mt="4" border="2px solid #6EE325" h="60px">
-        <Grid templateColumns="repeat(13, 1fr)">
+      <Box display="flex" justifyContent="left" mt="4" border="2px solid #6EE325" h="60px">
+        <Grid templateColumns="repeat(12, 1fr)" w="100%">
           <GridItem colSpan={1}>
             <Stack borderRight="1px solid #6EE325" textAlign="center" h="100%" alignItems="center" justifyContent="center">
               <Text fontSize={{ base: "2xs", sm: "xs" }} >
